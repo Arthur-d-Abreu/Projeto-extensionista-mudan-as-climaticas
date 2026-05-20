@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitigação das Mudanças Climáticas</title>
+    
+    <!-- Fonte Moderna do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 
+         * VARIÁVEIS CSS
+         * Definindo o esquema de cores e padrões da UI estabelecidos
+         */
+        :root {
+            --primary-color: #003366; /* Azul Marinho Profundo */
+            --secondary-color: #3CADA8; /* Verde Água */
+            --bg-color: #FFFFFF;
+            --bg-light: #F4F7F9;
+            --text-main: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --font-main: 'Inter', sans-serif;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.12);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.3s ease;
+        }
+
+        /* 
+         * RESET E CONFIGURAÇÕES GERAIS 
+         */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Títulos e padrões de seção */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+        }
+
+        /* 
+         * HEADER & NAVEGAÇÃO
+         */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 5px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-main);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Botão Hamburger (Mobile) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            border: none;
+            background: none;
+            z-index: 1001;
+        }
+
+        .hamburger-line {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 5px 0;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        /* 
+         * HERO SECTION
+         */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.9)), 
+                        url('https://images.unsplash.com/photo-1474767821094-a8fe9d8c8fdd?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-content {
+            color: var(--white);
+            text-align: left;
+            z-index: 2;
+        }
+
+        .hero-stats {
+            z-index: 2;
+            animation: slideUp 1s ease forwards 0.6s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-stats .stat-item {
+            margin-bottom: 25px;
+        }
+
+        .hero-stats .stat-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .hero-stats .stat-bar {
+            width: 100%;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .hero-stats .stat-bar-fill {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.1, 0.7, 0.1, 1);
+        }
+
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            animation: slideUp 1s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+            animation: slideUp 1s ease forwards 0.2s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            border: 2px solid var(--secondary-color);
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            animation: slideUp 1s ease forwards 0.4s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* 
+         * SEÇÃO: INTRODUÇÃO
+         */
+        #introducao {
+            padding-top: 200px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .intro-text h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .intro-image {
+            position: relative;
+        }
+
+        .intro-image img {
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .intro-image::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        /* 
+         * SEÇÃO: CRISES CLIMÁTICAS
+         */
+        #crises {
+            background-color: var(--bg-light);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h4 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* 
+         * SEÇÃO: MALEFÍCIOS
+         */
+        .maleficios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+
+        .maleficio-item {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .maleficio-item:hover {
+            border-color: var(--secondary-color);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background-color: rgba(60, 173, 168, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+        }
+
+        .icon-box svg {
+            width: 40px;
+            height: 40px;
+            fill: currentColor;
+        }
+
+        .maleficio-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* 
+         * SEÇÃO: COMO FREAR A CRISE (SOLUÇÕES)
+         */
+        #solucoes {
+            background-color: var(--bg-light);
+        }
+
+        .solucoes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .solucao-card {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .solucao-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .solucao-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,51,102,0.9) 0%, rgba(0,51,102,0.2) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            color: var(--white);
+        }
+
+        .solucao-overlay h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            transform: translateY(0);
+            transition: var(--transition);
+        }
+
+        .solucao-overlay p {
+            font-size: 0.95rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .solucao-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .solucao-card:hover .solucao-overlay {
+            background: rgba(0,51,102,0.85);
+        }
+
+        .solucao-card:hover .solucao-overlay p {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 100px;
+            margin-top: 10px;
+        }
+
+        /* 
+         * FOOTER
+         */
+        footer {
+            background-color: var(--primary-color);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 60px 0 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* 
+         * ANIMAÇÕES DE SCROLL (Adicionadas via JS)
+         */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 
+         * RESPONSIVIDADE (Mobile First abordado globalmente, media queries para tablets e desktop)
+         */
+        @media (max-width: 992px) {
+            .hero-grid, .intro-grid, .stats-container {
+                grid-template-columns: 1fr;
+            }
+            .solucoes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                text-align: center;
+            }
+            .hero-stats {
+                text-align: left;
+            }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                gap: 40px;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active .hamburger-line:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .hamburger.active .hamburger-line:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .hamburger-line:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .solucoes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">Educação<span>Climática</span></div>
+                
+                <ul class="nav-links">
+                    <li><a href="#introducao">Introdução</a></li>
+                    <li><a href="#crises">Crises Climáticas</a></li>
+                    <li><a href="#maleficios">Malefícios</a></li>
+                    <li><a href="#solucoes">Mitigação</a></li>
+                </ul>
+
+                <button class="hamburger" aria-label="Menu" aria-expanded="false">
+                    <div class="hamburger-line"></div>
+                    <div class="hamburger-line"></div>
+                    <div class="hamburger-line"></div>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section id="hero" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1>Mudanças Climática e sua Mitigação</h1>
+                    <p>O aquecimento global é uma realidade urgente. Compreender seus impactos é o primeiro passo para construirmos um futuro sustentável. Descubra como você pode ser parte da solução.</p>
+                    <a href="#introducao" class="btn">Saiba Mais</a>
+                </div>
+                <div class="hero-stats fade-in">
+                    <h3 style="color: var(--white); font-size: 1.5rem; margin-bottom: 20px; font-weight: 500;">O Desafio em Números</h3>
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <span>Concordância Científica Global</span>
+                            <span>97%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" data-width="97%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <span>Aumento das Emissões (desde 1990)</span>
+                            <span>40%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" data-width="40%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <span>Geleiras Derretendo Mais Rápido</span>
+                            <span>36%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" data-width="36%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEÇÃO: INTRODUÇÃO -->
+        <section id="introducao" class="container">
+            <div class="intro-grid">
+                <div class="intro-text fade-in">
+                    <h2 class="section-title" style="text-align: left;">Entendendo o Desafio</h2>
+                    <h3>O que são Mudanças Climáticas?</h3>
+                    <p>As mudanças climáticas referem-se a alterações de longo prazo nas temperaturas e nos padrões climáticos. Embora possam ser naturais, desde o século XIX as atividades humanas têm sido o principal impulsionador.</p>
+                    <p>A queima de combustíveis fósseis como carvão, petróleo e gás gera emissões de gases de efeito estufa. Esses gases agem como um cobertor em torno da Terra, retendo o calor do sol e causando o <strong>Aquecimento Global</strong>.</p>
+                    <p>A conscientização e a mitigação são as nossas armas mais poderosas para preservar ecossistemas vitais e garantir a viabilidade da vida moderna no planeta.</p>
+                </div>
+                <div class="intro-image fade-in">
+                    <!-- Imagem do Unsplash - Impacto Ambiental -->
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop" alt="Natureza em contraste com impactos climáticos">
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEÇÃO: CRISES CLIMÁTICAS -->
+        <section id="crises">
+            <div class="container">
+                <h2 class="section-title fade-in">Eventos Climáticos Extremos</h2>
+                <p class="section-subtitle fade-in">As alterações na temperatura global desequilibram os sistemas da Terra, gerando eventos extremos com maior frequência e intensidade.</p>
+                
+                <div class="cards-grid">
+                    <!-- Card 1 -->
+                    <div class="card fade-in">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?q=80&w=500&auto=format&fit=crop" alt="Secas severas">
+                        </div>
+                        <div class="card-content">
+                            <h4>Secas Prolongadas</h4>
+                            <p>A falta prolongada de chuvas causa escassez hídrica profunda, afetando milhões de pessoas e ameaçando a segurança alimentar global.</p>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="card fade-in" style="transition-delay: 0.1s;">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1551234250-d88208c2ce14?q=80&w=500&auto=format&fit=crop" alt="Tempestades ocorrendo">
+                        </div>
+                        <div class="card-content">
+                            <h4>Super Tempestades</h4>
+                            <p>Oceanos mais quentes fornecem mais energia para formar furacões, ciclones e tempestades com ventos e precipitações devastadoras.</p>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="card fade-in" style="transition-delay: 0.2s;">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1504370805625-d32c54b16100?q=80&w=500&auto=format&fit=crop" alt="Deserto e calor">
+                        </div>
+                        <div class="card-content">
+                            <h4>Ondas de Calor</h4>
+                            <p>Dias com temperaturas perigosas afetam a saúde pública global, aumentam o risco de incêndios florestais e sobrecarregam as redes elétricas.</p>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="card fade-in" style="transition-delay: 0.3s;">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1717162994941-4afb2ba35b6d?q=80&w=500&auto=format&fit=crop" alt="Rio transbordando com águas barrentas">
+                        </div>
+                        <div class="card-content">
+                            <h4>Enchentes Críticas</h4>
+                            <p>O derretimento das geleiras e chuvas extremas elevam os níveis das águas, alagando áreas habitáveis e extinguindo ecossistemas locais.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SEÇÃO: MALEFÍCIOS DAS MUDANÇAS CLIMÁTICAS -->
+        <section id="maleficios" class="container">
+            <h2 class="section-title fade-in">O Preço do Aquecimento Global</h2>
+            <p class="section-subtitle fade-in">A mudança climática não afeta apenas a natureza; ela atinge agressivamente todos os pilares que sustentam a vida civilizada humana.</p>
+            
+            <div class="maleficios-grid">
+                <!-- Saúde -->
+                <div class="maleficio-item fade-in">
+                    <div class="icon-box">
+                        <!-- Icon Saúde (Cross) -->
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                    </div>
+                    <h4>Saúde Humana</h4>
+                    <p>Aumento da propagação de doenças tropicais, problemas respiratórios devido à poluição e estresse térmico grave em centros urbanos.</p>
+                </div>
+                <!-- Agricultura -->
+                <div class="maleficio-item fade-in" style="transition-delay: 0.1s;">
+                    <div class="icon-box">
+                        <!-- Icon Plantação/Folha -->
+                        <svg viewBox="0 0 24 24"><path d="M17 5.92L9 2v18H7v-1.73c-1.79 1.22-3 3.13-3 5.33h18c0-2.2-.92-4.11-2.7-5.33V5.92zm-8-.76l6.11 3.06H9V5.16zm0 13.11c1.39-1.02 2.66-2.18 3.51-3.27h-7.02c.85 1.09 2.12 2.25 3.51 3.27z"/></svg>
+                    </div>
+                    <h4>Agricultura e Comida</h4>
+                    <p>Quebra massiva de safras, perda de solos férteis e instabilidade na cadeia de suprimentos global, aumentando a fome extrema.</p>
+                </div>
+                <!-- Biodiversidade -->
+                <div class="maleficio-item fade-in" style="transition-delay: 0.2s;">
+                    <div class="icon-box">
+                        <!-- Icon Animal/Pegada -->
+                        <svg viewBox="0 0 24 24"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-3.69 2.85A10.87 10.87 0 0 0 12 10c0 0-.25.04-.54.08C7.14 10.66 4 14.12 4 18.5V22h16v-3.5c0-4.38-3.14-7.84-7.69-7.65zM4.5 9A2.5 2.5 0 1 0 4.5 4a2.5 2.5 0 0 0 0 5zM19.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+                    </div>
+                    <h4>Biodiversidade</h4>
+                    <p>Extinção de espécies incapazes de migrar ou se adaptar rápido o suficiente ao calor, destruindo recifes de corais e florestas cruciais.</p>
+                </div>
+                <!-- Economia -->
+                <div class="maleficio-item fade-in" style="transition-delay: 0.3s;">
+                    <div class="icon-box">
+                        <!-- Icon Economia/Gráfico -->
+                        <svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+                    </div>
+                    <h4>Colapso Econômico</h4>
+                    <p>Danos estruturais por desastres, aumento vertiginoso nos custos de saúde e seguros, gerando abalos severos no crescimento econômico.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SEÇÃO: COMO FREAR (SOLUÇÕES) -->
+        <section id="solucoes">
+            <div class="container">
+                <h2 class="section-title fade-in">Mitigação da Crise Climática</h2>
+                <p class="section-subtitle fade-in">Ainda temos tempo para mudar nossa trajetória. A transição e a união global são fundamentais para mitigarmos esses efeitos trágicos.</p>
+                
+                <div class="solucoes-grid">
+                    <!-- Energia -->
+                    <div class="solucao-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=500&auto=format&fit=crop" alt="Energia Eólica e Solar">
+                        <div class="solucao-overlay">
+                            <h4>Energia Renovável</h4>
+                            <p>Transição rápida para fontes limpas, como eólica, solar e hidrelétrica, essencial para abandonar a queima de fósseis.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Emissões -->
+                    <div class="solucao-card fade-in" style="transition-delay: 0.1s;">
+                        <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=500&auto=format&fit=crop" alt="Mobilidade elétrica e redução">
+                        <div class="solucao-overlay">
+                            <h4>Redução de Emissões</h4>
+                            <p>Adoção de mobilidade elétrica, transporte público limpo e eficiência energética fortificada em indústrias essenciais.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Reciclagem -->
+                    <div class="solucao-card fade-in" style="transition-delay: 0.2s;">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=500&auto=format&fit=crop" alt="Lixeiras de reciclagem">
+                        <div class="solucao-overlay">
+                            <h4>Economia Circular</h4>
+                            <p>Reduzir, reutilizar e reciclar. Tratar resíduos como recursos reduzirá drasticamente os danos da exploração na natureza.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Educação -->
+                    <div class="solucao-card fade-in" style="transition-delay: 0.3s;">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=500&auto=format&fit=crop" alt="Pessoas aprendendo e dialogando">
+                        <div class="solucao-overlay">
+                            <h4>Educação Climática</h4>
+                            <p>Implementar a consciência ambiental nas escolas e comunidades, formando cidadãos guiados por responsabilidade ecológica.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Reflorestamento -->
+                    <div class="solucao-card fade-in" style="transition-delay: 0.4s;">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=500&auto=format&fit=crop" alt="Plantio de árvores e natureza pura">
+                        <div class="solucao-overlay">
+                            <h4>Reflorestamento e Preservação</h4>
+                            <p>Plantar bilhões de novas árvores e conservar ecossistemas naturais que absorvem carbono diretamente da atmosfera.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Plataforma de Educação Climática. Desenvolvido para Conscientização.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 
+     * JAVASCRIPT
+     * Interatividade e animações
+     -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. HEADER STICKY EFFECTS
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. MOBILE HAMBURGER MENU
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const links = document.querySelectorAll('.nav-links a');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                hamburger.classList.toggle('active');
+                
+                // Tratar acessibilidade
+                const expanded = hamburger.getAttribute('aria-expanded') === 'true' || false;
+                hamburger.setAttribute('aria-expanded', !expanded);
+            });
+
+            // Fechar menu ao clicar num link
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                        hamburger.setAttribute('aria-expanded', false);
+                    }
+                });
+            });
+
+            // 3. SCROLL SUAVE PARA LINKS ÂNCORA
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 4. INTERSECTION OBSERVER (Animações de visualização)
+            const animationOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Ativa fade ins
+                        entry.target.classList.add('visible');
+                        
+                        // Executa animação de barras de progresso se for correspondente
+                        if (entry.target.classList.contains('stats-bars') || entry.target.classList.contains('hero-stats')) {
+                            const bars = entry.target.querySelectorAll('.stat-bar-fill');
+                            bars.forEach(bar => {
+                                const width = bar.getAttribute('data-width');
+                                bar.style.width = width;
+                            });
+                        }
+                        
+                        // Desobserva o elemento após animar p/ otimização
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, animationOptions);
+
+            // Selecionar elementos para animar
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => revealOnScroll.observe(el));
+        });
+    </script>
+</body>
+</html>
